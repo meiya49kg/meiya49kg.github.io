@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="description" content="推廣九折"><meta name="keywords" content=""><meta name="author" content="John Doe"><meta name="copyright" content="John Doe"><title>推廣九折 | 省錢主婦</title><link rel="icon" href="/img/avatar.jpg"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@latest/css/font-awesome.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><header id="page-header"><nav id="navbar"><span class="nav-left"><div class="tou-img"><img src="/img/favicon.jpg"></div><span id="site-name">省錢主婦</span></span><i class="fa fa-bars toggle-menu nav-right" aria-hidden="true"></i><span class="title">推廣九折</span><span class="nav-right menus"><a class="site-page" target="_blank" rel="noopener" href="https://instagram.com/meiya.49kg">Instagram</a><a class="site-page" target="_blank" rel="noopener" href="https://line.me/ti/g2/WpBA8oFZkVVTt6ECWEE79pUg1tZHHXpFa1W-3w?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINE社群</a></span></nav></header><article id="content-outer"><section id="content-inner"><article id="post"><i class="fa fa-caret-right" id="toggle-sidebar" aria-hidden="true"></i><div id="sidebar" data-display="false"><div class="sidebar-toc"><div class="sidebar-toc__title">大纲</div><div class="sidebar-toc__content"><ol class="toc"><li class="toc-item toc-level-3"><a class="toc-link"><span class="toc-text">✨ 蝦皮推廣券自動轉換器</span></a></li></ol></div></div></div><div class="landing-container" id="post-content"><div class="shopee-batch-box" style="max-width:600px;margin:10px auto 30px;font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;padding:20px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);">
   
   <h3 style="margin:0 0 8px 0;font-size:20px;color:#333;">✨ 蝦皮推廣券自動轉換器</h3>
-  <p style="color:#666;font-size:14px;margin:0 0 16px 0;line-height:1.6;">點連結後自動出現券，一人五張</p>
+  <p style="color:#666;font-size:14px;margin:0 0 16px 0;line-height:1.6;">點連結後自動出現券,一人五張</p>
   
   <textarea id="shopee-batch-input" rows="6" style="width:100%;padding:12px;box-sizing:border-box;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-family:inherit;resize:vertical;transition:border-color 0.2s;line-height:1.6;" placeholder="每行一個連結。" onfocus="this.style.borderColor='#004aad'" onblur="this.style.borderColor='#e5e7eb'"></textarea>
   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#999;">
@@ -82,6 +82,62 @@
     }
   }
   
+  // ⭐ 新增:複製全部連結到剪貼簿
+  function copyAllLinks(urls, copyBtn) {
+    const text = urls.join('\n');
+    
+    function showSuccess() {
+      const originalHTML = copyBtn.innerHTML;
+      const originalBg = copyBtn.style.background;
+      const originalColor = copyBtn.style.color;
+      copyBtn.innerHTML = '<span>✓</span><span>已複製!</span>';
+      copyBtn.style.background = '#059669';
+      copyBtn.style.color = '#fff';
+      setTimeout(() => {
+        copyBtn.innerHTML = originalHTML;
+        copyBtn.style.background = originalBg;
+        copyBtn.style.color = originalColor;
+      }, 2000);
+    }
+    
+    function showError() {
+      const originalHTML = copyBtn.innerHTML;
+      copyBtn.innerHTML = '<span>⚠️</span><span>請手動複製</span>';
+      setTimeout(() => {
+        copyBtn.innerHTML = originalHTML;
+      }, 2000);
+    }
+    
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(showSuccess).catch(() => {
+        // 備援方案
+        fallbackCopy(text, showSuccess, showError);
+      });
+    } else {
+      fallbackCopy(text, showSuccess, showError);
+    }
+  }
+  
+  // ⭐ 新增:舊瀏覽器備援方案
+  function fallbackCopy(text, onSuccess, onError) {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '0';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      if (ok) onSuccess(); else onError();
+    } catch (e) {
+      onError();
+    }
+  }
+  
   function renderResults(results) {
     const successResults = results.filter(r => r.success);
     const failResults = results.filter(r => !r.success);
@@ -89,7 +145,13 @@
     
     if (successResults.length > 0) {
       html += '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px;margin-bottom:10px;">';
-      html += `<p style="margin:0 0 12px 0;color:#059669;font-weight:bold;">✅ 成功產生 ${successResults.length} 個購買連結</p>`;
+      
+      // ⭐ 修改:標題列加入「複製全部連結」按鈕
+      html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">';
+      html += `<p style="margin:0;color:#059669;font-weight:bold;">✅ 成功產生 ${successResults.length} 個購買連結</p>`;
+      html += `<button id="shopee-copy-all-btn" style="padding:8px 14px;background:#fff;color:#059669;border:1.5px solid #059669;border-radius:6px;cursor:pointer;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:4px;transition:all 0.2s;" onmouseover="if(this.style.background==='rgb(255, 255, 255)'){this.style.background='#f0fdf4'}" onmouseout="if(this.style.background==='rgb(240, 253, 244)'){this.style.background='#fff'}"><span></span><span>複製全部連結</span></button>`;
+      html += '</div>';
+      
       html += '<div style="display:flex;flex-direction:column;gap:8px;">';
       successResults.forEach((r) => {
         html += `<a href="${r.url}" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:${ITEM_BTN_COLOR};color:${ITEM_BTN_TEXT};text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;transition:background 0.2s;box-shadow:0 1px 3px rgba(0,74,173,0.15);" onmouseover="this.style.background='${ITEM_BTN_HOVER}'" onmouseout="this.style.background='${ITEM_BTN_COLOR}'"><span>🛒 ${r.label}</span><span style="font-size:13px;opacity:0.8;">前往購買 →</span></a>`;
@@ -97,13 +159,22 @@
       html += '</div></div>';
     }
     
-if (failResults.length > 0) {
-  html += '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:14px;">';
-  html += `<p style="margin:0;color:#dc2626;font-weight:bold;">⚠️ ${failResults.length} 個網址轉換失敗,請檢查網址是否正確</p>`;
-  html += '</div>';
-}
+    if (failResults.length > 0) {
+      html += '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:14px;">';
+      html += `<p style="margin:0;color:#dc2626;font-weight:bold;">⚠️ ${failResults.length} 個網址轉換失敗,請檢查網址是否正確</p>`;
+      html += '</div>';
+    }
     
     resultDiv.innerHTML = html;
+    
+    // ⭐ 新增:綁定複製按鈕事件
+    const copyBtn = document.getElementById('shopee-copy-all-btn');
+    if (copyBtn && successResults.length > 0) {
+      const successUrls = successResults.map(r => r.url);
+      copyBtn.addEventListener('click', function() {
+        copyAllLinks(successUrls, copyBtn);
+      });
+    }
   }
   
   btn.addEventListener('click', async function() {
@@ -145,5 +216,4 @@ if (failResults.length > 0) {
     renderResults(results);
   });
 })();
-</script>
-</div></article></section></article><footer id="footer-outer"><div id="footer-inner"><p class="footer-text">Copyright &copy; 2018-2026 undefined</p></div></footer><i class="fa fa-arrow-up" id="go-up" aria-hidden="true"></i></body><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/animejs@latest/lib/anime.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@latest/velocity.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-ui-pack@latest/velocity.ui.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js"></script><script src="/js/utils.js" defer></script><script src="/js/transition.js" defer></script><script src="/js/fancybox.js" defer></script><script src="/js/menu.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/scroll.js" defer></script></html>
+</script></div></article></section></article><footer id="footer-outer"><div id="footer-inner"><p class="footer-text">Copyright &copy; 2018-2026 undefined</p></div></footer><i class="fa fa-arrow-up" id="go-up" aria-hidden="true"></i></body><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/animejs@latest/lib/anime.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@latest/velocity.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-ui-pack@latest/velocity.ui.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js"></script><script src="/js/utils.js" defer></script><script src="/js/transition.js" defer></script><script src="/js/fancybox.js" defer></script><script src="/js/menu.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/scroll.js" defer></script></html>
