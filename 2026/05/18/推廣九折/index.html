@@ -82,9 +82,15 @@
     }
   }
   
-  // ⭐ 新增:複製全部連結到剪貼簿
+  // ⭐ v9 修改:複製格式加入「商品編號」標籤
   function copyAllLinks(urls, copyBtn) {
-    const text = urls.join('\n');
+    // 格式:
+    //   商品1
+    //   https://s.shopee.tw/xxx
+    //   
+    //   商品2
+    //   https://s.shopee.tw/yyy
+    const text = urls.map((url, i) => `商品${i + 1}\n${url}`).join('\n\n');
     
     function showSuccess() {
       const originalHTML = copyBtn.innerHTML;
@@ -110,7 +116,6 @@
     
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(showSuccess).catch(() => {
-        // 備援方案
         fallbackCopy(text, showSuccess, showError);
       });
     } else {
@@ -118,7 +123,6 @@
     }
   }
   
-  // ⭐ 新增:舊瀏覽器備援方案
   function fallbackCopy(text, onSuccess, onError) {
     try {
       const textarea = document.createElement('textarea');
@@ -146,9 +150,8 @@
     if (successResults.length > 0) {
       html += '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px;margin-bottom:10px;">';
       
-      // ⭐ 修改:標題列加入「複製全部連結」按鈕
       html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap;">';
-      html += `<p style="margin:0;color:#059669;font-weight:bold;">✅ 成功 ${successResults.length} 個連結</p>`;
+      html += `<p style="margin:0;color:#059669;font-weight:bold;">✅ 成功產生 ${successResults.length} 個購買連結</p>`;
       html += `<button id="shopee-copy-all-btn" style="padding:8px 14px;background:#fff;color:#059669;border:1.5px solid #059669;border-radius:6px;cursor:pointer;font-size:13px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:4px;transition:all 0.2s;" onmouseover="if(this.style.background==='rgb(255, 255, 255)'){this.style.background='#f0fdf4'}" onmouseout="if(this.style.background==='rgb(240, 253, 244)'){this.style.background='#fff'}"><span></span><span>複製連結</span></button>`;
       html += '</div>';
       
@@ -167,7 +170,6 @@
     
     resultDiv.innerHTML = html;
     
-    // ⭐ 新增:綁定複製按鈕事件
     const copyBtn = document.getElementById('shopee-copy-all-btn');
     if (copyBtn && successResults.length > 0) {
       const successUrls = successResults.map(r => r.url);
