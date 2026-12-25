@@ -1,0 +1,255 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=edge"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"><meta name="description" content="推廣100-20"><meta name="keywords" content=""><meta name="author" content="John Doe"><meta name="copyright" content="John Doe"><title>推廣100-20 | 省錢主婦</title><link rel="icon" href="/img/avatar.jpg"><link rel="stylesheet" href="/css/index.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@latest/css/font-awesome.min.css"><meta name="generator" content="Hexo 7.3.0"></head><body><header id="page-header"><nav id="navbar"><span class="nav-left"><div class="tou-img"><img src="/img/favicon.jpg"></div><span id="site-name">省錢主婦</span></span><i class="fa fa-bars toggle-menu nav-right" aria-hidden="true"></i><span class="title">推廣100-20</span><span class="nav-right menus"><a class="site-page" target="_blank" rel="noopener" href="https://instagram.com/meiya.49kg">Instagram</a><a class="site-page" target="_blank" rel="noopener" href="https://line.me/ti/g2/WpBA8oFZkVVTt6ECWEE79pUg1tZHHXpFa1W-3w?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default">LINE社群</a></span></nav></header><article id="content-outer"><section id="content-inner"><article id="post"><i class="fa fa-caret-right" id="toggle-sidebar" aria-hidden="true"></i><div id="sidebar" data-display="false"><div class="sidebar-toc"><div class="sidebar-toc__title">大纲</div><div class="sidebar-toc__content"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#shopee-lock-screen"><span class="toc-text">社團專屬折扣碼尚未開放</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#shopee-batch-box"><span class="toc-text">✨ 蝦皮100-20 自動轉換器</span></a></li></ol></li></ol></div></div></div><div class="landing-container" id="post-content">
+<!--
+  ⚙️ 省錢主婦設定區(只改這裡就好)
+  1. 解鎖時間:改 UNLOCK_HOUR 和 UNLOCK_MINUTE
+  2. 折扣碼池:改 COUPON_CODES
+-->
+<div id="shopee-wrapper" style="max-width:600px;margin:10px auto 30px;">
+<div id="shopee-lock-screen" style="display:none;font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;padding:40px 20px;background:linear-gradient(135deg,#e0f2fe 0%,#bcdcfa 100%);border-radius:16px;box-shadow:0 4px 20px rgba(0,74,173,0.15);text-align:center;color:#1e3a8a;"><div style="font-size:48px;margin-bottom:8px;">🔒</div><h2 style="margin:0 0 8px 0;font-size:22px;font-weight:bold;color:#1e3a8a;">社團專屬折扣碼尚未開放</h2><p style="margin:0 0 24px 0;font-size:14px;color:#475569;line-height:1.6;">折扣券限時發放,請耐心等待</p><div style="background:rgba(255,255,255,0.75);border-radius:12px;padding:20px;margin:0 auto 20px;max-width:360px;box-shadow:0 2px 8px rgba(0,74,173,0.1);"><div style="font-size:13px;color:#4b5563;margin-bottom:8px;">距離開放還有</div><div id="shopee-countdown" style="font-size:42px;font-weight:bold;font-family:'Courier New',monospace;letter-spacing:2px;color:#004aad;">--:--:--</div><div style="display:flex;justify-content:center;gap:48px;margin-top:8px;font-size:11px;color:#6b7280;"><span>時</span><span>分</span><span>秒</span></div></div><div style="font-size:14px;color:#004aad;background:#fff;display:inline-block;padding:10px 20px;border-radius:20px;box-shadow:0 1px 4px rgba(0,74,173,0.15);"> <span id="shopee-unlock-time" style="font-weight:bold;">20:30</span> 準時開放</div><p style="margin:24px 0 0 0;font-size:13px;color:#475569;line-height:1.6;">開放後點擊「前往購買」<br>會自動複製折扣碼,蝦皮結帳時貼上即可</p></div>
+<div id="shopee-batch-box" style="display:none;font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;padding:20px;background:#fff;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.08);"><h3 style="margin:0 0 8px 0;font-size:20px;color:#333;">✨ 蝦皮100-20 自動轉換器</h3><p style="color:#666;font-size:14px;margin:0 0 16px 0;line-height:1.6;">點連結後自動出現折扣碼</p><div style="background:#fff7ed;border:1px solid #fdba74;border-radius:8px;padding:12px;margin-bottom:14px;font-size:13px;color:#9a3412;line-height:1.6;">💡 <strong>使用提醒</strong><br>點「前往購買」會自動複製<strong>蝦皮專屬折扣碼</strong><br>到購物車時「蝦皮優惠券 →領券」即可享優惠</div><textarea id="shopee-batch-input" rows="6" style="width:100%;padding:12px;box-sizing:border-box;border:1.5px solid #e5e7eb;border-radius:8px;font-size:14px;font-family:inherit;resize:vertical;transition:border-color 0.2s;line-height:1.6;" placeholder="每行一個連結。" onfocus="this.style.borderColor='#004aad'" onblur="this.style.borderColor='#e5e7eb'"></textarea><div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:#999;"><span id="shopee-count">偵測到 0 個網址</span><span>一次最多 5 個</span></div><div style="display:flex;gap:8px;margin-top:12px;"><button id="shopee-batch-btn" style="flex:1;padding:14px 28px;background:#004aad;color:#fff;border:none;border-radius:8px;cursor:pointer;font-size:16px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s;box-shadow:0 2px 6px rgba(0,74,173,0.3);" onmouseover="if(!this.disabled)this.style.background='#003a8a'" onmouseout="if(!this.disabled)this.style.background='#004aad'"><span></span><span>產生連結</span></button><button id="shopee-clear-btn" style="padding:14px 20px;background:#f3f4f6;color:#6b7280;border:1.5px solid #e5e7eb;border-radius:8px;cursor:pointer;font-size:14px;font-weight:bold;display:flex;align-items:center;justify-content:center;gap:6px;transition:all 0.2s;" onmouseover="this.style.background='#e5e7eb';this.style.color='#374151'" onmouseout="this.style.background='#f3f4f6';this.style.color='#6b7280'"><span></span><span>清除</span></button></div><div id="shopee-batch-result" style="margin-top:16px;"></div></div>
+</div>
+<script>
+(function(){
+  // ═══════════════════════════════════════════════════
+  // ⚙️ 省錢主婦設定區 - 改這裡就好!
+  // ═══════════════════════════════════════════════════
+  
+  // 【1】每天幾點解鎖轉換器
+  const UNLOCK_HOUR = 20;      // 小時(24 小時制)
+  const UNLOCK_MINUTE = 30;    // 分鐘
+  
+  // 【2】折扣碼池 - 隨機輪流複製給客人
+  const COUPON_CODES = [
+    'FQKW7QU73',
+    'KE5F7M5CU',
+    'T7UMUGUHJ',
+    'VNPV5FXWP',
+    'TEA3Q5FXJ',
+    // 可以繼續加折扣碼
+  ];
+  
+  // ═══════════════════════════════════════════════════
+  // 以下不用動
+  // ═══════════════════════════════════════════════════
+  
+  const API_URL = 'https://shopee.meiya-49kg.workers.dev';
+  const MAX_LINKS = 5;
+  const MAIN_BTN_COLOR = '#004aad';
+  const ITEM_BTN_COLOR = '#bcdcfa';
+  const ITEM_BTN_HOVER = '#9cc7f5';
+  const ITEM_BTN_TEXT = '#003a8a';
+  
+  // ─── 時間鎖邏輯 ───
+  function getUnlockStatus() {
+    const now = new Date();
+    const todayUnlock = new Date();
+    todayUnlock.setHours(UNLOCK_HOUR, UNLOCK_MINUTE, 0, 0);
+    if (now >= todayUnlock) {
+      return { unlocked: true };
+    }
+    return { unlocked: false, remainingMs: todayUnlock - now };
+  }
+  
+  function formatCountdown(ms) {
+    const totalSeconds = Math.floor(ms / 1000);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    const pad = n => String(n).padStart(2, '0');
+    return pad(hours) + ':' + pad(minutes) + ':' + pad(seconds);
+  }
+  
+  function updateDisplay() {
+    const status = getUnlockStatus();
+    const lockScreen = document.getElementById('shopee-lock-screen');
+    const converter = document.getElementById('shopee-batch-box');
+    const countdown = document.getElementById('shopee-countdown');
+    const unlockTimeLabel = document.getElementById('shopee-unlock-time');
+    if (unlockTimeLabel) {
+      const pad = n => String(n).padStart(2, '0');
+      unlockTimeLabel.textContent = pad(UNLOCK_HOUR) + ':' + pad(UNLOCK_MINUTE);
+    }
+    if (status.unlocked) {
+      lockScreen.style.display = 'none';
+      converter.style.display = 'block';
+    } else {
+      lockScreen.style.display = 'block';
+      converter.style.display = 'none';
+      if (countdown) {
+        countdown.textContent = formatCountdown(status.remainingMs);
+      }
+    }
+  }
+  
+  updateDisplay();
+  setInterval(updateDisplay, 1000);
+  
+  // ─── 轉換器邏輯 ───
+  const btn = document.getElementById('shopee-batch-btn');
+  const clearBtn = document.getElementById('shopee-clear-btn');
+  const input = document.getElementById('shopee-batch-input');
+  const resultDiv = document.getElementById('shopee-batch-result');
+  const countSpan = document.getElementById('shopee-count');
+  
+  function parseUrls(text) {
+    if (!text) return [];
+    return text.split(/[\s,;\n]+/).map(s => s.trim()).filter(s => s.length > 0 && /shopee\.tw|shp\.ee/.test(s));
+  }
+  
+  function updateCount() {
+    const urls = parseUrls(input.value);
+    const count = urls.length;
+    if (count === 0) {
+      countSpan.textContent = '偵測到 0 個網址';
+      countSpan.style.color = '#999';
+    } else if (count <= MAX_LINKS) {
+      countSpan.textContent = '偵測到 ' + count + ' 個蝦皮網址 ✓';
+      countSpan.style.color = '#059669';
+    } else {
+      countSpan.textContent = '偵測到 ' + count + ' 個,超過上限!只會處理前 ' + MAX_LINKS + ' 個';
+      countSpan.style.color = '#dc2626';
+    }
+  }
+  
+  input.addEventListener('input', updateCount);
+  
+  clearBtn.addEventListener('click', function() {
+    input.value = '';
+    resultDiv.innerHTML = '';
+    updateCount();
+    input.focus();
+  });
+  
+  async function convertOne(url, index) {
+    try {
+      const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url }),
+      });
+      const data = await response.json();
+      if (data.success && data.redirect_url) {
+        return { success: true, url: data.redirect_url, label: '商品' + (index + 1), originalUrl: url };
+      } else {
+        return { success: false, error: data.message || '轉換失敗', originalUrl: url };
+      }
+    } catch (e) {
+      return { success: false, error: '連線失敗', originalUrl: url };
+    }
+  }
+  
+  // ─── 折扣碼複製邏輯 ───
+  function pickRandomCoupon() {
+    if (!COUPON_CODES.length) return null;
+    return COUPON_CODES[Math.floor(Math.random() * COUPON_CODES.length)];
+  }
+  
+  function copySync(text) {
+    try {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '0';
+      textarea.style.opacity = '0';
+      textarea.setAttribute('readonly', '');
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(textarea);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+  
+  function showCouponToast() {
+    const old = document.getElementById('shopee-toast');
+    if (old) old.remove();
+    const toast = document.createElement('div');
+    toast.id = 'shopee-toast';
+    toast.innerHTML = '<div style="font-size:16px;font-weight:bold;margin-bottom:4px;">✓ 折扣碼已複製</div><div style="font-size:13px;opacity:0.9;">蝦皮結帳時「長按輸入框 → 貼上」即可使用</div>';
+    toast.style.cssText = 'position:fixed;top:24px;left:50%;transform:translateX(-50%) translateY(-20px);background:linear-gradient(135deg,#059669 0%,#047857 100%);color:#fff;padding:14px 24px;border-radius:12px;z-index:999999;box-shadow:0 6px 24px rgba(5,150,105,0.4);font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;text-align:center;max-width:90vw;opacity:0;transition:opacity 0.3s ease,transform 0.3s ease;';
+    document.body.appendChild(toast);
+    requestAnimationFrame(function() {
+      toast.style.opacity = '1';
+      toast.style.transform = 'translateX(-50%) translateY(0)';
+    });
+    setTimeout(function() {
+      toast.style.opacity = '0';
+      toast.style.transform = 'translateX(-50%) translateY(-20px)';
+      setTimeout(function() { toast.remove(); }, 300);
+    }, 3000);
+  }
+  
+  function handleGoClick(e) {
+    const coupon = pickRandomCoupon();
+    if (coupon) {
+      const ok = copySync(coupon);
+      if (ok) {
+        showCouponToast();
+      }
+    }
+  }
+  
+  // ─── 結果渲染 ───
+  function renderResults(results) {
+    const successResults = results.filter(function(r) { return r.success; });
+    const failResults = results.filter(function(r) { return !r.success; });
+    let html = '';
+    if (successResults.length > 0) {
+      html += '<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:8px;padding:14px;margin-bottom:10px;">';
+      html += '<p style="margin:0 0 12px 0;color:#059669;font-weight:bold;">✅ 成功產生 ' + successResults.length + ' 個購買連結</p>';
+      html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+      successResults.forEach(function(r) {
+        html += '<a class="shopee-go-link" href="' + r.url + '" target="_blank" rel="noopener" style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:' + ITEM_BTN_COLOR + ';color:' + ITEM_BTN_TEXT + ';text-decoration:none;border-radius:6px;font-weight:bold;font-size:14px;transition:background 0.2s;box-shadow:0 1px 3px rgba(0,74,173,0.15);" onmouseover="this.style.background=\'' + ITEM_BTN_HOVER + '\'" onmouseout="this.style.background=\'' + ITEM_BTN_COLOR + '\'"><span>🛒 ' + r.label + '</span><span style="font-size:13px;opacity:0.8;">前往購買 →</span></a>';
+      });
+      html += '</div></div>';
+    }
+    if (failResults.length > 0) {
+      html += '<div style="background:#fef2f2;border:1px solid #fca5a5;border-radius:8px;padding:14px;">';
+      html += '<p style="margin:0;color:#dc2626;font-weight:bold;">⚠️ ' + failResults.length + ' 個網址轉換失敗,請檢查網址是否正確</p>';
+      html += '</div>';
+    }
+    resultDiv.innerHTML = html;
+    const goLinks = resultDiv.querySelectorAll('.shopee-go-link');
+    goLinks.forEach(function(link) {
+      link.addEventListener('click', handleGoClick);
+    });
+  }
+  
+  btn.addEventListener('click', async function() {
+    const text = input.value.trim();
+    if (!text) {
+      resultDiv.innerHTML = '<p style="color:#dc2626;margin:0;padding:10px;background:#fef2f2;border-radius:6px;">⚠️ 請先貼上蝦皮網址</p>';
+      return;
+    }
+    const urls = parseUrls(text).slice(0, MAX_LINKS);
+    if (urls.length === 0) {
+      resultDiv.innerHTML = '<p style="color:#dc2626;margin:0;padding:10px;background:#fef2f2;border-radius:6px;">⚠️ 沒有偵測到有效的蝦皮網址</p>';
+      return;
+    }
+    btn.disabled = true;
+    btn.style.background = '#9ca3af';
+    btn.style.cursor = 'not-allowed';
+    btn.innerHTML = '<span></span><span>處理中... (0/' + urls.length + ')</span>';
+    resultDiv.innerHTML = '<p style="color:#666;margin:0;padding:10px;background:#f9fafb;border-radius:6px;">正在轉換 ' + urls.length + ' 個網址,請稍候...</p>';
+    let completed = 0;
+    const promises = urls.map(function(url, i) {
+      return convertOne(url, i).then(function(result) {
+        completed++;
+        btn.innerHTML = '<span></span><span>處理中... (' + completed + '/' + urls.length + ')</span>';
+        return result;
+      });
+    });
+    const results = await Promise.all(promises);
+    btn.disabled = false;
+    btn.style.background = MAIN_BTN_COLOR;
+    btn.style.cursor = 'pointer';
+    btn.innerHTML = '<span></span><span>產生連結</span>';
+    renderResults(results);
+  });
+})();
+</script>
+</div></article></section></article><footer id="footer-outer"><div id="footer-inner"><p class="footer-text">Copyright &copy; 2018-2026 undefined</p></div></footer><i class="fa fa-arrow-up" id="go-up" aria-hidden="true"></i></body><script src="https://cdn.jsdelivr.net/npm/jquery@latest/dist/jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/animejs@latest/lib/anime.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-animate@latest/velocity.min.js"></script><script src="https://cdn.jsdelivr.net/npm/velocity-ui-pack@latest/velocity.ui.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@fancyapps/fancybox@latest/dist/jquery.fancybox.min.js"></script><script src="/js/utils.js" defer></script><script src="/js/transition.js" defer></script><script src="/js/fancybox.js" defer></script><script src="/js/menu.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/scroll.js" defer></script></html>
